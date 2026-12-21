@@ -1,6 +1,6 @@
 # Observed 2026-12-17; full environment is in ../colab_results/pip-freeze.txt.
 # Colab provides CUDA Torch; pip availability of this exact wheel may change.
-torch==2.14.1+cu130
+torch==2.16.0
 torchvision==0.29.1+cu130
 datasets==4.4.2
 sentencepiece==0.2.1
