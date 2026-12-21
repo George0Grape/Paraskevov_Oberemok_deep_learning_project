@@ -45,7 +45,7 @@ def train(cfg: DictConfig) -> tuple[dict[str, Any], dict[str, Any]]:
     :return: A tuple with metrics and dict with all instantiated objects.
     """
     # set seed for random number generators in pytorch, numpy and python.random
-    if cfg.get("seed"):
+    if cfg.get("seed") is not None:
         L.seed_everything(cfg.seed, workers=True)
 
     log.info(f"Instantiating datamodule <{cfg.data._target_}>")
@@ -71,10 +71,6 @@ def train(cfg: DictConfig) -> tuple[dict[str, Any], dict[str, Any]]:
         "logger": logger,
         "trainer": trainer,
     }
-
-    # download the data
-    datamodule.prepare_data()
-    datamodule.setup()
 
     if logger:
         log.info("Logging hyperparameters!")

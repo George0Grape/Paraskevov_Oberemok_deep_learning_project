@@ -7,7 +7,7 @@ from typing import Any, Dict, Optional, Tuple
 from lightning import LightningDataModule
 from torch.utils.data import DataLoader, Dataset
 
-from src.data.tinystories_dataset import PretokDataset, download, pretokenize
+from src.data.tinystories_dataset import PretokDataset, prepare
 
 
 class TRANSFORMERDataModule(LightningDataModule):
@@ -105,17 +105,7 @@ class TRANSFORMERDataModule(LightningDataModule):
         """
 
         # download the data
-        download()
-        # Check if .bin files exist
-        data_dir = os.path.join("data", "TinyStories_all_data")
-        bin_files = glob.glob(os.path.join(data_dir, "*.bin"))
-
-        # Only pretokenize if no .bin files found
-        if not bin_files:
-            print("No pretokenized files found. Running pretokenization...")
-            pretokenize()
-        else:
-            print(f"Found {len(bin_files)} pretokenized files. Skipping pretokenization.")
+        prepare(self.hparams.data_dir)
 
     def setup(self, stage: Optional[str] = None) -> None:
         """Load data. Set variables: `self.data_train`, `self.data_val`, `self.data_test`.
@@ -128,9 +118,9 @@ class TRANSFORMERDataModule(LightningDataModule):
         :param stage: The stage to setup. Either `"fit"`, `"validate"`, `"test"`, or `"predict"`. Defaults to ``None``.
         """
         # load and split datasets only if not loaded already
-        self.data_train = PretokDataset(split="train", max_seq_len=self.hparams.seq_len)
-        self.data_val = PretokDataset(split="val", max_seq_len=self.hparams.seq_len)
-        self.data_test = PretokDataset(split="test", max_seq_len=self.hparams.seq_len)
+        self.data_train = PretokDataset(split="train", max_seq_len=self.hparams.seq_len, data_dir=self.hparams.data_dir)
+        self.data_val = PretokDataset(split="val", max_seq_len=self.hparams.seq_len, data_dir=self.hparams.data_dir)
+        self.data_test = PretokDataset(split="test", max_seq_len=self.hparams.seq_len, data_dir=self.hparams.data_dir)
 
     def train_dataloader(self) -> DataLoader[Any]:
         """Create and return the train dataloader.
@@ -140,9 +130,10 @@ class TRANSFORMERDataModule(LightningDataModule):
         return DataLoader(
             dataset=self.data_train,
             batch_size=self.hparams.batch_size,
+            shuffle=True,
             num_workers=self.hparams.num_workers,
             pin_memory=self.hparams.pin_memory,
-            persistent_workers=True,
+            persistent_workers=self.hparams.num_workers > 0,
         )
 
     def val_dataloader(self) -> DataLoader[Any]:
@@ -155,7 +146,7 @@ class TRANSFORMERDataModule(LightningDataModule):
             batch_size=self.hparams.batch_size,
             num_workers=self.hparams.num_workers,
             pin_memory=self.hparams.pin_memory,
-            persistent_workers=True,
+            persistent_workers=self.hparams.num_workers > 0,
         )
 
     def test_dataloader(self) -> DataLoader[Any]:

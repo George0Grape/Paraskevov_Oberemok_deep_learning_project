@@ -84,8 +84,8 @@ class TRANSFORMERModule(LightningModule):
         # log.info(f"Input shape: {x.shape} | Labels shape: {y.shape}")
         logits = self.forward(x)
         # log.info(f"Logits shape: {logits.shape} | Labels shape: {y.shape}")
-        loss = F.cross_entropy(logits.reshape(-1, 32000), y.reshape(-1))
-        preds = torch.argmax(logits, dim=1)
+        loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), y.reshape(-1))
+        preds = torch.argmax(logits, dim=-1)
         return loss, preds, y
 
     def training_step(

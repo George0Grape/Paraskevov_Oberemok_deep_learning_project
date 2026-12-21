@@ -9,11 +9,13 @@ accumulate_grad_batches: 8 # gradient accumulation
 min_epochs: 1 # prevents early stopping
 max_epochs: 50
 
-accelerator: mps
+accelerator: auto
 devices: 1
 
 # mixed precision for extra speed-up
-precision: 16-mixed
+precision: 32-true
+
+max_steps: 1000
 
 limit_val_batches: 1
 

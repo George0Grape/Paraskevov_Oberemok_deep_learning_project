@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-17",
+  "source": "Google Colab Tesla T4",
+  "archive": {
+    "drive_path": "MyDrive/C1_TinyStories_20261217/c1_checkpoints.zip",
+    "bytes": 2670613274,
+    "sha256": "eff8d524014065587544f95dd6ec7be04ea27e08b387c59b6c19137abe95a725",
+    "verified_in_colab": true,
+    "verified_at": "2026-12-17"
+  },
+  "checkpoints": [
+    {"run": "w64_l1_s1", "member": "w64_l1_s1/checkpoint.pt", "local_metadata": "main_results/w64_l1_s1/summary.json"},
+    {"run": "w64_l1_s2", "member": "w64_l1_s2/checkpoint.pt", "local_metadata": "main_results/w64_l1_s2/summary.json"},
+    {"run": "w64_l1_s3", "member": "w64_l1_s3/checkpoint.pt", "local_metadata": "main_results/w64_l1_s3/summary.json"},
+    {"run": "w64_l4_s1", "member": "w64_l4_s1/checkpoint.pt", "local_metadata": "main_results/w64_l4_s1/summary.json"},
+    {"run": "w64_l4_s2", "member": "w64_l4_s2/checkpoint.pt", "local_metadata": "main_results/w64_l4_s2/summary.json"},
+    {"run": "w64_l4_s3", "member": "w64_l4_s3/checkpoint.pt", "local_metadata": "main_results/w64_l4_s3/summary.json"},
+    {"run": "w64_l8_s1", "member": "w64_l8_s1/checkpoint.pt", "local_metadata": "main_results/w64_l8_s1/summary.json"},
+    {"run": "w64_l8_s2", "member": "w64_l8_s2/checkpoint.pt", "local_metadata": "main_results/w64_l8_s2/summary.json"},
+    {"run": "w64_l8_s3", "member": "w64_l8_s3/checkpoint.pt", "local_metadata": "main_results/w64_l8_s3/summary.json"},
+    {"run": "w256_l1_s1", "member": "w256_l1_s1/checkpoint.pt", "local_metadata": "main_results/w256_l1_s1/summary.json"},
+    {"run": "w256_l1_s2", "member": "w256_l1_s2/checkpoint.pt", "local_metadata": "main_results/w256_l1_s2/summary.json"},
+    {"run": "w256_l1_s3", "member": "w256_l1_s3/checkpoint.pt", "local_metadata": "main_results/w256_l1_s3/summary.json"},
+    {"run": "w256_l4_s1", "member": "w256_l4_s1/checkpoint.pt", "local_metadata": "main_results/w256_l4_s1/summary.json"},
+    {"run": "w256_l4_s2", "member": "w256_l4_s2/checkpoint.pt", "local_metadata": "main_results/w256_l4_s2/summary.json"},
+    {"run": "w256_l4_s3", "member": "w256_l4_s3/checkpoint.pt", "local_metadata": "main_results/w256_l4_s3/summary.json"},
+    {"run": "w256_l8_s1", "member": "w256_l8_s1/checkpoint.pt", "local_metadata": "main_results/w256_l8_s1/summary.json"},
+    {"run": "w256_l8_s2", "member": "w256_l8_s2/checkpoint.pt", "local_metadata": "main_results/w256_l8_s2/summary.json"},
+    {"run": "w256_l8_s3", "member": "w256_l8_s3/checkpoint.pt", "local_metadata": "main_results/w256_l8_s3/summary.json"}
+  ]
+}

@@ -1,184 +1,85 @@
-"""Download, preprocess and serve the TinyStories dataset as a DataLoader."""
+"""Finite, reproducible TinyStories token blocks for Lightning and scripts."""
 
-import argparse
-import glob
-import json
-import math
-import os
-import random
-import tarfile
-from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
-import requests
 import torch
-import torch.distributed as dist
-from torch.utils.data import Dataset, IterableDataset
-from tqdm import tqdm
+from torch.utils.data import Dataset
 
 from src.data.tokenizer import Tokenizer
-from src.utils import pylogger
-
-log = pylogger.get_pylogger(__name__)
-DATA_CACHE_DIR = "data"
 
 
-def download_file(url: str, fname: str, chunk_size=1024):
-    """Helper function to download a file from a given url.
-
-    Parameters
-    ----------
-    url
-        URL to download from.
-    fname
-        Filename to save to.
-    chunk_size, optional
-        Chunk size in bytes (default: 1024).
-    """
-    resp = requests.get(url, stream=True, timeout=5)
-    total = int(resp.headers.get("content-length", 0))
-    with open(fname, "wb") as file, tqdm(
-        desc=fname,
-        total=total,
-        unit="iB",
-        unit_scale=True,
-        unit_divisor=1024,
-    ) as bar:
-        for data in resp.iter_content(chunk_size=chunk_size):
-            size = file.write(data)
-            bar.update(size)
+DATASET_REVISION = "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64"
 
 
-def download():
-    """Download the TinyStories dataset."""
-    os.makedirs(DATA_CACHE_DIR, exist_ok=True)
+def prepare(data_dir, train_stories=50000, val_stories=2000, test_stories=2000):
+    """Stream pinned dataset into distinct train, validation and test token files."""
+    root = Path(data_dir)
+    root.mkdir(parents=True, exist_ok=True)
+    paths = [root / f"{name}.bin" for name in ("train", "val", "test")]
+    manifest = root / "manifest.json"
+    import hashlib
+    import json
 
-    # download the TinyStories dataset, unless it's already downloaded
-    data_url = "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories_all_data.tar.gz"
-    data_filename = os.path.join(DATA_CACHE_DIR, "TinyStories_all_data.tar.gz")
-    if not os.path.exists(data_filename):
-        print(f"Downloading {data_url} to {data_filename}...")
-        download_file(data_url, data_filename)
-    else:
-        print(f"{data_filename} already exists, skipping download...")
+    if manifest.exists() and all(path.exists() for path in paths):
+        previous = json.loads(manifest.read_text(encoding="utf-8"))
+        wanted = dict(train=train_stories, val=val_stories, test=test_stories)
+        if (previous.get("revision") == DATASET_REVISION and
+                all(previous["splits"][name]["stories"] == count for name, count in wanted.items())):
+            for name, path in zip(("train", "val", "test"), paths):
+                digest = hashlib.sha256()
+                with path.open("rb") as f:
+                    for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                        digest.update(chunk)
+                if digest.hexdigest() != previous["splits"][name]["sha256"]:
+                    raise ValueError(f"Dataset checksum mismatch: {path}")
+            return
+        raise ValueError("Existing data manifest differs from requested dataset; use a new data directory")
+    from datasets import load_dataset
 
-    # unpack the tar.gz file into all the data shards (json files)
-    data_dir = os.path.join(DATA_CACHE_DIR, "TinyStories_all_data")
-    if not os.path.exists(data_dir):
-        os.makedirs(data_dir, exist_ok=True)
-        print(f"Unpacking {data_filename}...")
-        with tarfile.open(data_filename, "r:gz") as tar:
-            for member in tar.getmembers():
-                # Ensure that the member is a file (not a directory or symlink)
-                print(f"Member: {member}")
-                if member.isfile():
-                    # Check if the filename contains safe characters (modify this as needed)
-                    # if not any(char in member.name for char in ["/", "\\", ".."]):
-                    tar.extract(member, data_dir)
-            # tar.extractall(data_dir)
-        # os.system(f"tar -xzf {data_filename} -C {data_dir}")
-    else:
-        print(f"{data_dir} already exists, skipping unpacking...")
-    # print a single example just for debugging and such
-    shard_filenames = sorted(glob.glob(os.path.join(data_dir, "*.json")))
-    print(f"Shard filenames: {shard_filenames}")
-    with open(shard_filenames[0]) as f:
-        data = json.load(f)
-    print("Download done.")
-    print(f"Number of shards: {len(shard_filenames)}")
-    print(f"Example story:\n{data[0]}")
-
-
-def pretokenize():
-    """Pretokenize the TinyStories dataset."""
-    enc = Tokenizer()
-
-    def process_shard(shard):
-        """Tokenize a single shard and save to disk.
-
-        Parameters
-        ----------
-        shard
-            Path to a single shard (json file).
-        """
-        with open(shard) as f:
-            data = json.load(f)
-        all_tokens = []
-        for example in tqdm(data):
-            text = example["story"]
-            text = text.strip()  # get rid of leading/trailing whitespace
-            tokens = enc.encode(text, bos=True, eos=False)  # encode the text, use BOS
-            all_tokens.extend(tokens)
-        # convert to uint16 nparray
-        all_tokens = np.array(all_tokens, dtype=np.uint16)
-        # write to disk
-        tokenized_filename = shard.replace(".json", ".bin")
-        with open(tokenized_filename, "wb") as f:
-            f.write(all_tokens.tobytes())
-        print(f"Saved {tokenized_filename}")
-
-    # iterate the shards and tokenize all of them one by one
-    data_dir = os.path.join(DATA_CACHE_DIR, "TinyStories_all_data")
-    shard_filenames = sorted(glob.glob(os.path.join(data_dir, "*.json")))
-    print(f"Shard filenames: {shard_filenames}")
-    # process all the shards in a threadpool
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        executor.map(process_shard, shard_filenames)
-
-    print("Done.")
+    tokenizer = Tokenizer()
+    if tokenizer.n_words > 65536:
+        raise ValueError("uint16 encoding cannot represent this vocabulary")
+    entries = {}
+    sources = [("train", "train", train_stories, 0),
+               ("val", "validation", val_stories, 0),
+               ("test", "validation", test_stories, val_stories)]
+    for name, source, count, skip in sources:
+        stream = load_dataset("roneneldan/TinyStories", revision=DATASET_REVISION,
+                              split=source, streaming=True).skip(skip).take(count)
+        path = root / f"{name}.bin"
+        digest = hashlib.sha256()
+        stories = 0
+        with path.open("wb") as f:
+            for row in stream:
+                tokens = np.asarray(tokenizer.encode(row["text"].strip(), bos=True, eos=True), dtype="<u2")
+                data = tokens.tobytes()
+                f.write(data)
+                digest.update(data)
+                stories += 1
+        if stories != count:
+            raise RuntimeError(f"Expected {count} stories in {name}, received {stories}")
+        entries[name] = {"stories": stories, "tokens": path.stat().st_size // 2, "sha256": digest.hexdigest()}
+    manifest.write_text(json.dumps({"dataset": "roneneldan/TinyStories", "revision": DATASET_REVISION,
+                                    "tokenizer_vocab": tokenizer.n_words, "splits": entries}, indent=2), encoding="utf-8")
 
 
-class PretokDataset(torch.utils.data.IterableDataset):
-    """Loads pretokenized examples from disk and yields them as PyTorch tensors."""
-
-    def __init__(self, split, max_seq_len):
-        super().__init__()
-        self.split = split
+class PretokDataset(Dataset):
+    """Non-overlapping blocks, disjoint across splits and naturally sharded by DataLoader."""
+    def __init__(self, split, max_seq_len, data_dir="data"):
+        self.path = Path(data_dir) / f"{split}.bin"
         self.max_seq_len = max_seq_len
+        if not self.path.exists():
+            raise FileNotFoundError(self.path)
+        self.data = np.memmap(self.path, dtype="<u2", mode="r")
+        self.length = (len(self.data) - 1) // max_seq_len
+        if self.length < 1:
+            raise ValueError(f"Not enough tokens in {self.path}")
 
-    def __iter__(self):
-        # get worker info within a DataLoader
-        worker_info = torch.utils.data.get_worker_info()
-        worker_id = worker_info.id if worker_info else 0
-        # get DDP rank info
-        rank = dist.get_rank() if dist.is_initialized() else 0
-        # combine the worker_id and worker_rank to create a unique seed for rng
-        seed = 42 + worker_id + 1337 * rank
-        rng = random.Random(seed)
-        # print(f"Created a PretokDataset with rng seed {seed}")
-        data_dir = os.path.join(DATA_CACHE_DIR, "TinyStories_all_data")
-        shard_filenames = sorted(glob.glob(os.path.join(data_dir, "*.bin")))
-        # train/test split. let's use only shard 0 for test split, rest train
-        shard_filenames = shard_filenames[1:] if self.split == "train" else shard_filenames[:1]
-        print(f"Shard filenames: {shard_filenames} in {self.split} split")
-        while True:
-            rng.shuffle(shard_filenames)
-            for shard in tqdm(shard_filenames, desc="Shards"):
-                # open the dataset for reading but keep it on disk with memmap
-                m = np.memmap(shard, dtype=np.uint16, mode="r")
-                num_batches = len(m) // self.max_seq_len
-                num_batches -= 1  # drop the last partial batch
-                assert num_batches > 0, "this shard is way too small? investigate."
-                ixs = list(range(num_batches))
-                rng.shuffle(ixs)
-                for ix in ixs:
-                    start = ix * self.max_seq_len
-                    end = start + self.max_seq_len + 1
-                    # calling .astype will copy the data into a new numpy array, now in RAM
-                    chunk = torch.from_numpy((m[start:end]).astype(np.int64))
-                    x = chunk[:-1]
-                    y = chunk[1:]
-                    yield x, y
+    def __len__(self):
+        return self.length
 
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("stage", type=str, choices=["download", "train_tokenizer", "pretokenize"])
-    args = parser.parse_args()
-
-    # depending on the stage call the appropriate function
-    fun = {
-        "download": download,
-        "pretokenize": pretokenize,
-    }
-    fun[args.stage]()
+    def __getitem__(self, index):
+        start = index * self.max_seq_len
+        chunk = torch.from_numpy(self.data[start:start + self.max_seq_len + 1].astype(np.int64))
+        return chunk[:-1], chunk[1:]

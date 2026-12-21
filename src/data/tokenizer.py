@@ -4,6 +4,7 @@
 
 import os
 import struct
+from pathlib import Path
 from typing import List
 
 from sentencepiece import SentencePieceProcessor
@@ -15,10 +16,11 @@ TOKENIZER_BIN = "tokenizer.bin"  # binary version of the tokenizer for inference
 class Tokenizer:
     """Wrapper around the sentencepiece tokenizer."""
 
-    def __init__(self):
-        model_path = TOKENIZER_MODEL
-        assert os.path.isfile(model_path), model_path
-        self.sp_model = SentencePieceProcessor(model_file=model_path)
+    def __init__(self, model_path=None):
+        model_path = Path(model_path) if model_path else Path(__file__).resolve().parent / TOKENIZER_MODEL
+        if not model_path.is_file():
+            raise FileNotFoundError(model_path)
+        self.sp_model = SentencePieceProcessor(model_file=str(model_path))
         # print(f"Loaded SentencePiece model from {model_path}")
 
         # BOS / EOS token IDs
