@@ -1,7 +1,7 @@
 # Exact core versions observed in the successful Colab run on 2026-12-17.
 # The CUDA wheel index is selected by the execution environment; see
 # requirements-colab.txt for the Colab command.
-torch==2.14.1+cu130
+torch==2.16.0
 torchvision==0.29.1+cu130
 datasets==4.4.2
 sentencepiece==0.2.1
