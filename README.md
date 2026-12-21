@@ -15,9 +15,11 @@ python -m scripts.c1_experiment --allow-cpu --steps 1 --eval-every 1 --eval-batc
 
 ## Основная серия на T4
 
-В Colab загрузите `c1_colab_source.zip`, распакуйте его в `/content/c1`, затем выполните установку из `requirements-colab.txt`:
+В Colab клонируйте этот репозиторий в папку `/content/c1` (или загрузите его архивом и распакуйте туда же), затем выполните установку из `requirements-colab.txt`:
 
 ```bash
+git clone https://github.com/George0Grape/Paraskevov_Oberemok_deep_learning_project /content/c1
+cd /content/c1
 python -m pip install -r requirements-colab.txt
 ```
 
