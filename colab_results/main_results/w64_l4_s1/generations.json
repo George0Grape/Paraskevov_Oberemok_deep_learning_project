@@ -1,0 +1,452 @@
+[
+  {
+    "prompt_id": 0,
+    "prompt": "Jack was at the beach with his family. He wore his new blue p",
+    "continuation": "ink. He was so happy and he was so happy. He was so happy and he was so happy. He was so happy that he was so happy that he was so happy that he was so happy that he was so happy.\n\n\"I't know what it't know what it. He was",
+    "token_count": 64,
+    "distinct_1": 0.265625,
+    "distinct_2": 0.3492063492063492,
+    "repetition_2": 0.6507936507936508
+  },
+  {
+    "prompt_id": 1,
+    "prompt": "girl, but his pants were getting in the way. He asked his mom",
+    "continuation": "my was so happy.\n\n\"I's not want to the park. I's go to the park. I's go to the park. I's mom said, \"I's go to the park. I's go to the park. I can be careful. I's",
+    "token_count": 64,
+    "distinct_1": 0.375,
+    "distinct_2": 0.4603174603174603,
+    "repetition_2": 0.5396825396825398
+  },
+  {
+    "prompt_id": 2,
+    "prompt": "comfortable and happy again! Bob was getting ready to go to work.",
+    "continuation": "He was a little girl named Lily. He was a big, but he was so happy. He was so happy and he was so happy that he was so happy that he was so happy that he was so happy.\n\nThe little girl was so happy that he was so happy that he was so happy that",
+    "token_count": 64,
+    "distinct_1": 0.296875,
+    "distinct_2": 0.4126984126984127,
+    "repetition_2": 0.5873015873015873
+  },
+  {
+    "prompt_id": 3,
+    "prompt": "to open the door he paused for one final time. He gave himself a pat",
+    "continuation": "and the park. He was so happy that he was so happy.\n\n\"I's not want to the park. I's. He said, \"I's go to play with you. I's go to the park. I's go to the park. I's mom said",
+    "token_count": 64,
+    "distinct_1": 0.421875,
+    "distinct_2": 0.5714285714285714,
+    "repetition_2": 0.4285714285714286
+  },
+  {
+    "prompt_id": 4,
+    "prompt": "and watched it, wondering what it was.\n\nSuddenly,",
+    "continuation": "the park. He was so happy and he was so happy. He was so happy. He was so happy and he was so happy. He was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he had a big, he",
+    "token_count": 64,
+    "distinct_1": 0.21875,
+    "distinct_2": 0.2698412698412698,
+    "repetition_2": 0.7301587301587302
+  },
+  {
+    "prompt_id": 5,
+    "prompt": "children: Tom and Susie. One day, Tom and Susie were walking",
+    "continuation": "in the park.\n\n\"I's a big, you. I's mom said, \"I's a big, you. I's a big, you want to play with you. I's a big, you. I's mom says. I can be careful. I'",
+    "token_count": 64,
+    "distinct_1": 0.390625,
+    "distinct_2": 0.5079365079365079,
+    "repetition_2": 0.4920634920634921
+  },
+  {
+    "prompt_id": 6,
+    "prompt": "Let's do it again soon!\"\n\nTom smiled and said, \"",
+    "continuation": "I's go to the park. I's mom said, \"I's go to the park. I's go to the park. I's go to the park. I's go to the park. I's mom said, \"I's go to the park. I'",
+    "token_count": 64,
+    "distinct_1": 0.203125,
+    "distinct_2": 0.2222222222222222,
+    "repetition_2": 0.7777777777777778
+  },
+  {
+    "prompt_id": 7,
+    "prompt": "mooing softly. Sarah knew it must have been looking for milk,",
+    "continuation": "but it was so happy. She was so happy that she was so happy that she was so happy that she was so happy that she was so happy that she was so happy that she was so happy that she was so happy.\n\nThe little girl was so happy that she was so happy that she was so happy",
+    "token_count": 64,
+    "distinct_1": 0.203125,
+    "distinct_2": 0.25396825396825395,
+    "repetition_2": 0.746031746031746
+  },
+  {
+    "prompt_id": 8,
+    "prompt": "\n\nSarah asked who the lady was, but the lady simply smiled",
+    "continuation": "and the park. He was so happy and he was so happy. He was so happy. He was so happy and he was so happy that he was so happy that he was so happy that he was so happy.\n\n\nThe little girl was so happy that he was so happy that he was so happy that",
+    "token_count": 64,
+    "distinct_1": 0.21875,
+    "distinct_2": 0.30158730158730157,
+    "repetition_2": 0.6984126984126984
+  },
+  {
+    "prompt_id": 9,
+    "prompt": "quickly hopped to safety.\n\nJust then, a little girl walked around",
+    "continuation": "the park. She was so happy and the park. She was so happy and the park. She was so happy and the park. She was so happy and the park. She was so happy and he was so happy.\n\n\n\"I's not want to the park. I can be careful. I",
+    "token_count": 64,
+    "distinct_1": 0.328125,
+    "distinct_2": 0.4126984126984127,
+    "repetition_2": 0.5873015873015873
+  },
+  {
+    "prompt_id": 10,
+    "prompt": "we found it.\"\n\nThe bunny nodded, feeling happy to",
+    "continuation": "the park. He was so happy and he was so happy. He was so happy. He was so happy and he was so happy. He was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he",
+    "token_count": 64,
+    "distinct_1": 0.15625,
+    "distinct_2": 0.19047619047619047,
+    "repetition_2": 0.8095238095238095
+  },
+  {
+    "prompt_id": 11,
+    "prompt": ", so he decided to take away all of Bobby's money.\n\n",
+    "continuation": "\"I's not want to play with you. I's not want to play with you. I's. I can be careful. I's go to play with you. I can be careful. I can be careful. I can be careful. I can be careful. I can be careful.",
+    "token_count": 64,
+    "distinct_1": 0.25,
+    "distinct_2": 0.30158730158730157,
+    "repetition_2": 0.6984126984126984
+  },
+  {
+    "prompt_id": 12,
+    "prompt": ". It was a very quiet stream, with no people around. The girl and",
+    "continuation": "the park.\n\n\"I's a big, you can be careful. I's go to the park. I can be careful. I can be careful. I's not like to the park. I can be careful. I can be careful. I can be careful. I can be careful.",
+    "token_count": 64,
+    "distinct_1": 0.3125,
+    "distinct_2": 0.3968253968253968,
+    "repetition_2": 0.6031746031746033
+  },
+  {
+    "prompt_id": 13,
+    "prompt": "day, Sarah decided to go to the garden to pick some radishes.\n",
+    "continuation": "\n\"I's not want to the park. I's go to the park. I's go to the park. I's mom says.\n\n\"I's not want to the park. I's. They are you can be careful. They have a big, you want to",
+    "token_count": 64,
+    "distinct_1": 0.390625,
+    "distinct_2": 0.5238095238095238,
+    "repetition_2": 0.47619047619047616
+  },
+  {
+    "prompt_id": 14,
+    "prompt": "then quietly slithered away. When Sarah was all done, she proudly",
+    "continuation": ", but she was so happy that she was so happy to the park.\n\n\"I's a big, you, you, you can be careful. I's mom said, \"I's a big, you. I's a big, you can be careful. I's mom.",
+    "token_count": 64,
+    "distinct_1": 0.40625,
+    "distinct_2": 0.5555555555555556,
+    "repetition_2": 0.4444444444444444
+  },
+  {
+    "prompt_id": 15,
+    "prompt": "very friendly, and they asked him to stay for a while. The three of",
+    "continuation": "the park.\n\n\"I's go to the park. I's go to the park. I can be careful. I can be careful. They are you want to the park. They are you. They have a big, you can be careful. They have a big and the park. They are",
+    "token_count": 64,
+    "distinct_1": 0.359375,
+    "distinct_2": 0.49206349206349204,
+    "repetition_2": 0.5079365079365079
+  },
+  {
+    "prompt_id": 16,
+    "prompt": "end. Tommy was a smart 3 year old, much smarter",
+    "continuation": ". He was a little girl named Lily. She was so happy and said, \"I's a big, you, I's a big, you. I's mommy's a big tree. I's mom said, \"I's a big, you. I's a",
+    "token_count": 64,
+    "distinct_1": 0.390625,
+    "distinct_2": 0.5555555555555556,
+    "repetition_2": 0.4444444444444444
+  },
+  {
+    "prompt_id": 17,
+    "prompt": ". But this time, he noticed something different. He saw people suffering, carrying",
+    "continuation": "a big, but he was so happy that he was so happy.\n\n\"I's not like it. I's a big, I's. I's not like it. I's a big, I's. I's a big, you can be careful. I'",
+    "token_count": 64,
+    "distinct_1": 0.359375,
+    "distinct_2": 0.47619047619047616,
+    "repetition_2": 0.5238095238095238
+  },
+  {
+    "prompt_id": 18,
+    "prompt": "a time there was a school. All the children were very excited because today the",
+    "continuation": "park.\n\n\n\"I's a big, the park. I's mom said, \"I's a big, you. I's a big, you want to the park. I's a big tree. I's go to the park. I can be careful. I'",
+    "token_count": 64,
+    "distinct_1": 0.359375,
+    "distinct_2": 0.5079365079365079,
+    "repetition_2": 0.4920634920634921
+  },
+  {
+    "prompt_id": 19,
+    "prompt": ". Then she asked everyone to get ready. She took a piece of chalk",
+    "continuation": "and said, \"I's go to play with you. I's go to play with you. I's mom said, \"I's a big, you, you want to play with you. I's a big, you want to play with you. I can be careful. I'",
+    "token_count": 64,
+    "distinct_1": 0.328125,
+    "distinct_2": 0.42857142857142855,
+    "repetition_2": 0.5714285714285714
+  },
+  {
+    "prompt_id": 20,
+    "prompt": "discussing their plans for the evening. Sam wanted to stay home and play with",
+    "continuation": "the park.\n\n\"I's a big, you. I can be careful. I can be careful. I can be careful. I can be careful. They are you. They have a big, you. They have a big tree. They have a big tree. They are a big tree. They",
+    "token_count": 64,
+    "distinct_1": 0.3125,
+    "distinct_2": 0.4126984126984127,
+    "repetition_2": 0.5873015873015873
+  },
+  {
+    "prompt_id": 21,
+    "prompt": "They discovered so many new things. They saw a groundhog and a fo",
+    "continuation": "x. They were very happy. They were very happy and the park. They were very happy and the park. They were so happy and the park. They were very happy and the park. They were so happy and the park. They were so happy and the park. They were so happy and the park. They",
+    "token_count": 64,
+    "distinct_1": 0.15625,
+    "distinct_2": 0.19047619047619047,
+    "repetition_2": 0.8095238095238095
+  },
+  {
+    "prompt_id": 22,
+    "prompt": "yard, speeding in circles.\n\nThe next day, Sarah was ready",
+    "continuation": "to the park. She was so happy and the park. She was so happy. She was so happy and the park. She was so happy and the park. She was so happy and he was so happy.\n\n\n\"I's not like it. I's not like it. I's",
+    "token_count": 64,
+    "distinct_1": 0.296875,
+    "distinct_2": 0.38095238095238093,
+    "repetition_2": 0.6190476190476191
+  },
+  {
+    "prompt_id": 23,
+    "prompt": "a racecar. She zipped around the yard, pretending to win races",
+    "continuation": ". She was so happy and the park. She was so happy and the park. She was so happy and the park.\n\n\"I's not like it!\" Lily said, \"I's a big, you. I's go to the park. I can be careful. I's",
+    "token_count": 64,
+    "distinct_1": 0.484375,
+    "distinct_2": 0.6031746031746031,
+    "repetition_2": 0.39682539682539686
+  },
+  {
+    "prompt_id": 24,
+    "prompt": "shout and scream. Jane, who had been hiding, came back to help",
+    "continuation": ". He was so happy. He was so happy and said, \"I's not like it. I's a big, I's mom. I's mom said, \"I's a big, I's. I's a big, you can be careful. I's mom",
+    "token_count": 64,
+    "distinct_1": 0.359375,
+    "distinct_2": 0.49206349206349204,
+    "repetition_2": 0.5079365079365079
+  },
+  {
+    "prompt_id": 25,
+    "prompt": "um could see that Nina was very upset. She quickly asked some of",
+    "continuation": "the park.\n\n\"I's not want to the park. I's. I's go to the park. I's mom said, \"I's go to play with you. I can be careful. I can be careful. I can be careful. I can be careful. I",
+    "token_count": 64,
+    "distinct_1": 0.359375,
+    "distinct_2": 0.47619047619047616,
+    "repetition_2": 0.5238095238095238
+  },
+  {
+    "prompt_id": 26,
+    "prompt": "free. It tumbled out and was no longer lonely.\n\nThe",
+    "continuation": "little girl was so happy and the park. She was so happy and the park. She was so happy and the park. She was so happy and the park. She was so happy and the park.\n\n\n\"I's not like it?\"\n\"I's not like it. She said,",
+    "token_count": 64,
+    "distinct_1": 0.328125,
+    "distinct_2": 0.38095238095238093,
+    "repetition_2": 0.6190476190476191
+  },
+  {
+    "prompt_id": 27,
+    "prompt": "but laugh and smile.\n\nThe gem and the boy had so much fun",
+    "continuation": ". He was so happy. He was so happy that he was so happy. He was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy.\n\nThe little girl was so happy that he was so happy that he was so happy",
+    "token_count": 64,
+    "distinct_1": 0.171875,
+    "distinct_2": 0.2222222222222222,
+    "repetition_2": 0.7777777777777778
+  },
+  {
+    "prompt_id": 28,
+    "prompt": "we go to the grocery store? Letâ€™s get something",
+    "continuation": ".\n\n\"I's not want to the park. I can be careful. I can be careful. They are you. They have to play with the park. They have a big and the park. They are you. They are you. They have a big, you. They are you. They are",
+    "token_count": 64,
+    "distinct_1": 0.390625,
+    "distinct_2": 0.5079365079365079,
+    "repetition_2": 0.4920634920634921
+  },
+  {
+    "prompt_id": 29,
+    "prompt": "get it. As they drove home, Sallyâ€™s mommy",
+    "continuation": "was so happy.\n\n\"I's a big, you can do you. I's a big, you can be careful. I's mom says. I's go to play with you. I can be careful. I can be careful. I can be careful. They are you. They",
+    "token_count": 64,
+    "distinct_1": 0.40625,
+    "distinct_2": 0.5396825396825397,
+    "repetition_2": 0.46031746031746035
+  },
+  {
+    "prompt_id": 30,
+    "prompt": "\nMark leaned in and listened. To Mia's surprise, a",
+    "continuation": "big, the park. She was so happy and the park. She was so happy. She was so happy and the park.\n\n\"I's not like it. I's not like it. I's. I's go to the park. I can be careful. I's mom",
+    "token_count": 64,
+    "distinct_1": 0.390625,
+    "distinct_2": 0.5079365079365079,
+    "repetition_2": 0.4920634920634921
+  },
+  {
+    "prompt_id": 31,
+    "prompt": ", there was a frightened little animal called Jim. Jim was very small and",
+    "continuation": "he was so happy. He was so happy that he was so happy that he was so happy.\n\nThe little girl was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy that",
+    "token_count": 64,
+    "distinct_1": 0.171875,
+    "distinct_2": 0.2222222222222222,
+    "repetition_2": 0.7777777777777778
+  },
+  {
+    "prompt_id": 32,
+    "prompt": ". \n\nJust as the snake was about to bite him,",
+    "continuation": "but he was so happy. He was so happy and he was so happy. He was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy.\n\nThe little girl was so happy that he was so happy that he was so happy",
+    "token_count": 64,
+    "distinct_1": 0.203125,
+    "distinct_2": 0.2698412698412698,
+    "repetition_2": 0.7301587301587302
+  },
+  {
+    "prompt_id": 33,
+    "prompt": "run and play in the fields near her home. \n\nOne day,",
+    "continuation": "the park, the park, the park. She was so happy and the park. She was so happy and the park. She was so happy and the park. She was so happy and the park.\n\n\"I's not like it?\"\n\n\"I's not like it. She said,",
+    "token_count": 64,
+    "distinct_1": 0.296875,
+    "distinct_2": 0.38095238095238093,
+    "repetition_2": 0.6190476190476191
+  },
+  {
+    "prompt_id": 34,
+    "prompt": "sorry, but I don't know how to get back down.\"\n\n",
+    "continuation": "\"I's a big, you want to the park. I's mom said, \"I's a big, I's a big, you. I's mom said, \"I's go to the park. I's go to the park. I can be careful. I'",
+    "token_count": 64,
+    "distinct_1": 0.328125,
+    "distinct_2": 0.42857142857142855,
+    "repetition_2": 0.5714285714285714
+  },
+  {
+    "prompt_id": 35,
+    "prompt": "cool.\n\nThe tall tree was scared. It shook and quiver",
+    "continuation": ". He was so happy. He was so happy and he was so happy. He was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy.\n\n\n\"I't know what it't know what it. He was",
+    "token_count": 64,
+    "distinct_1": 0.25,
+    "distinct_2": 0.3333333333333333,
+    "repetition_2": 0.6666666666666667
+  },
+  {
+    "prompt_id": 36,
+    "prompt": "boy who loved to play. He always played with his best friend, the staff",
+    "continuation": ". He was so happy and he was so happy. He was so happy and he was so happy. He was so happy that he was so happy that he was so happy that he was so happy that he was so happy.\n\nThe little girl was so happy that he was so happy that he was so happy",
+    "token_count": 64,
+    "distinct_1": 0.1875,
+    "distinct_2": 0.25396825396825395,
+    "repetition_2": 0.746031746031746
+  },
+  {
+    "prompt_id": 37,
+    "prompt": ".\n\nOne day, Jane was walking through the park and she wondered",
+    "continuation": "the park. She was so happy and the park. She was so happy and the park. She was so happy and the park.\n\n\"I's not like it. I's not like to the park. I's. I can be careful. I can be careful. I can be careful",
+    "token_count": 64,
+    "distinct_1": 0.328125,
+    "distinct_2": 0.42857142857142855,
+    "repetition_2": 0.5714285714285714
+  },
+  {
+    "prompt_id": 38,
+    "prompt": "ch with him and asked, \"What should I wonder about first?\"\n\n",
+    "continuation": "\"I's a big, you want to play with you. You are you. You are you. You can be careful. I can be careful. You are you. You can be careful. They are you. They have a big, you can be careful. They are you. They are you. They",
+    "token_count": 64,
+    "distinct_1": 0.328125,
+    "distinct_2": 0.42857142857142855,
+    "repetition_2": 0.5714285714285714
+  },
+  {
+    "prompt_id": 39,
+    "prompt": "that the island was huge and mysterious. \n\nTom was also sc",
+    "continuation": "ared and the park. She was so happy and the park. She was so happy. She was so happy and the park. She was so happy to the park. She was so happy and he was so happy.\n\n\"I't know you can be careful. I can be careful. I's",
+    "token_count": 64,
+    "distinct_1": 0.359375,
+    "distinct_2": 0.47619047619047616,
+    "repetition_2": 0.5238095238095238
+  },
+  {
+    "prompt_id": 40,
+    "prompt": "Tom returned back to his hometown with his new friend. He was glad",
+    "continuation": "that he was so happy that he was so happy that he was so happy.\n\nThe little girl was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy",
+    "token_count": 64,
+    "distinct_1": 0.15625,
+    "distinct_2": 0.19047619047619047,
+    "repetition_2": 0.8095238095238095
+  },
+  {
+    "prompt_id": 41,
+    "prompt": "for her to eat. She tried to resist the heat, but it was too",
+    "continuation": ". She was so happy and the park.\n\n\"I's not like it!\" Lily said, \"I's a big, you want to play with you. I's a big, you. I's a big, you can be careful. I can be careful. I's",
+    "token_count": 64,
+    "distinct_1": 0.515625,
+    "distinct_2": 0.6507936507936508,
+    "repetition_2": 0.3492063492063492
+  },
+  {
+    "prompt_id": 42,
+    "prompt": ", she would always look for milder options when it came to her meals",
+    "continuation": ". She was so happy and said, \"I's not like you, you. I's go to play with you. I's mom and said, \"I's a big, you. I's a big, you want to play with you. I can be careful. I's",
+    "token_count": 64,
+    "distinct_1": 0.421875,
+    "distinct_2": 0.5555555555555556,
+    "repetition_2": 0.4444444444444444
+  },
+  {
+    "prompt_id": 43,
+    "prompt": "edâ€ -she should just move slowly and carefully, like a snail",
+    "continuation": ".\n\nThe little girl was so happy and said, \"I's a big, I's go to the park. I's mommy's go to the park. I's mom said, \"I's go to play with you. I's a big, you want to",
+    "token_count": 64,
+    "distinct_1": 0.4375,
+    "distinct_2": 0.5873015873015873,
+    "repetition_2": 0.4126984126984127
+  },
+  {
+    "prompt_id": 44,
+    "prompt": "wrap food in seaweed and eat it! \n\nOne day,",
+    "continuation": "the park, the park. He was so happy that he was so happy. He was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy.\n\nThe little girl was so happy that he was so happy that he was so happy",
+    "token_count": 64,
+    "distinct_1": 0.21875,
+    "distinct_2": 0.2857142857142857,
+    "repetition_2": 0.7142857142857143
+  },
+  {
+    "prompt_id": 45,
+    "prompt": ", 'We need your help to wrap it around the reef. Will you",
+    "continuation": "can be careful and the park.\n\n\"I's not want to the park. I's go to the park. I's mom says. They are you. They have to play with the park. They have a big, you can be careful. They are you. They are you. They",
+    "token_count": 64,
+    "distinct_1": 0.4375,
+    "distinct_2": 0.6031746031746031,
+    "repetition_2": 0.39682539682539686
+  },
+  {
+    "prompt_id": 46,
+    "prompt": "he saw because he thought it was fun. \n\nOne day, the",
+    "continuation": "park, the park. He was so happy that he was so happy. He was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy.\n\nThe little girl was so happy that he was so happy that he was so happy that",
+    "token_count": 64,
+    "distinct_1": 0.21875,
+    "distinct_2": 0.2857142857142857,
+    "repetition_2": 0.7142857142857143
+  },
+  {
+    "prompt_id": 47,
+    "prompt": "\n\nThe boy was scared and ran away. He was sad and wished",
+    "continuation": "he was so happy. He was so happy that he was so happy. He was so happy that he was so happy that he was so happy that he was so happy that he was so happy that he was so happy.\n\n\nThe little girl was so happy that he was so happy that he was so happy",
+    "token_count": 64,
+    "distinct_1": 0.171875,
+    "distinct_2": 0.2222222222222222,
+    "repetition_2": 0.7777777777777778
+  },
+  {
+    "prompt_id": 48,
+    "prompt": "the team arrived, the broken thing was very big. But the team wasn'",
+    "continuation": "t know what was so happy.\n\n\"I's not like it!\"\n\n\"I's. It was a big, the park. He was so happy. He was so happy. He was so happy. He was so happy. He was so happy. He was so happy. He was",
+    "token_count": 64,
+    "distinct_1": 0.359375,
+    "distinct_2": 0.4444444444444444,
+    "repetition_2": 0.5555555555555556
+  },
+  {
+    "prompt_id": 49,
+    "prompt": "Nina was very curious. She wanted to know what was inside the swamp",
+    "continuation": ". She was so happy and he was so happy.\n\n\"I's not like it. I's a big, you can be careful. I's go to play with you. I's mom. I's mom said, \"I's a big, you. I's",
+    "token_count": 64,
+    "distinct_1": 0.46875,
+    "distinct_2": 0.6349206349206349,
+    "repetition_2": 0.3650793650793651
+  }
+]

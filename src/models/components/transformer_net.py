@@ -7,10 +7,9 @@ import torch.nn.functional as F
 from torch import Tensor, nn
 from torch.nn import TransformerEncoder, TransformerEncoderLayer
 
-from src.data.tokenizer import Tokenizer
-from src.utils import pylogger
+import logging
 
-log = pylogger.get_pylogger(__name__)
+log = logging.getLogger(__name__)
 
 
 class TransformerModel(nn.Module):
@@ -50,6 +49,11 @@ class TransformerModel(nn.Module):
         Returns:
             output Tensor of shape ``[seq_len, batch_size, ntoken]``
         """
+        if src_mask is None:
+            src_mask = torch.triu(
+                torch.ones((src.size(0), src.size(0)), dtype=torch.bool, device=src.device),
+                diagonal=1,
+            )
         src = self.embedding(src) * math.sqrt(self.d_model)
         src = self.pos_encoder(src)
         output = self.transformer_encoder(src, src_mask)
@@ -74,7 +78,7 @@ class PositionalEncoding(nn.Module):
         div_term = torch.exp(torch.arange(0, d_model, 2) * (-math.log(10000.0) / d_model))
         pe = torch.zeros(max_len, 1, d_model)
         pe[:, 0, 0::2] = torch.sin(position * div_term)
-        pe[:, 0, 1::2] = torch.cos(position * div_term)
+        pe[:, 0, 1::2] = torch.cos(position * div_term[: d_model // 2])
         self.register_buffer("pe", pe)
 
     def forward(self, x: Tensor) -> Tensor:
@@ -114,7 +118,6 @@ if __name__ == "__main__":
     probabilities = torch.softmax(output[-1, 0, :] / 0.7, dim=0)
     next_token = torch.multinomial(probabilities, num_samples=1).item()
     loss = F.cross_entropy(output.view(-1, ntoken), target_tensor.view(-1))
-    enc = Tokenizer()
     print(f"Input shape: {input_tensor.shape}")
     print("Output shape:", output.view(-1, ntoken).shape)
     print("Target shape:", target_tensor.view(-1).shape)

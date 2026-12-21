@@ -1,0 +1,29 @@
+{
+  "status": "verified_metrics_only",
+  "dataset": "Salesforce/wikitext",
+  "config": "wikitext-2-raw-v1",
+  "gpu": "Tesla T4",
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "steps": 2000,
+  "dataset_counts": {
+    "train": 36718,
+    "validation": 3760,
+    "test": 4358
+  },
+  "metrics_source": [
+    "colab_results/wikitext2_verified/wikitext2_batch.log",
+    "colab_results/wikitext2_verified/runs.csv",
+    "colab_results/wikitext2_verified/aggregate.csv"
+  ],
+  "perplexity_mean": 160.8879099681743,
+  "perplexity_sd": 0.8922216016924717,
+  "generation_artifacts_local": false,
+  "generation_artifacts_note": "Verified Colab generation files were not transferred to this workspace.",
+  "checkpoint_archive_external": true
+}

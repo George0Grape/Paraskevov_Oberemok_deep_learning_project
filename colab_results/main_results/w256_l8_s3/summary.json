@@ -1,0 +1,17 @@
+{
+  "step": 2000,
+  "train_loss": 2.928635597229004,
+  "val_loss": 2.7682852268218996,
+  "perplexity": 15.931292021588723,
+  "elapsed_seconds": 81.26346945762634,
+  "seed": 3,
+  "width": 256,
+  "layers": 8,
+  "parameters": 22734080,
+  "distinct_1": 0.510983804242263,
+  "distinct_2": 0.6137829167061744,
+  "repetition_2": 0.38621708329382565,
+  "peak_gpu_bytes": 882715648,
+  "total_seconds": 101.28254985809326,
+  "prompt_count": 50
+}

@@ -5,7 +5,7 @@
 # - conda allows for installing packages without requiring certain compilers or
 #   libraries to be available in the system, since it installs precompiled binaries
 
-name: llm
+name: c1-tinystories-colab
 
 channels:
   - pytorch
@@ -15,29 +15,20 @@ channels:
 # to avoid situation when version-unspecified packages install their latest major
 # versions which can sometimes break things
 
-# current approach below keeps the dependencies in the same major versions across all
-# users, but allows for different minor and patch versions of packages where backwards
-# compatibility is usually guaranteed
-
 dependencies:
-  - python=3.9
+  - python=3.13.18
   - pip
-  - pytorch
-  - torchvision
-  - torchaudio
   - pip:
-    - lightning
-    - hydra-core
-    - transformers
-    - datasets
+    - torch==2.14.1+cu130
+    - torchvision==0.29.1+cu130
+    - datasets==4.4.2
+    - sentencepiece==0.2.1
+    - numpy==2.4.6
+    - pyarrow==23.0.1
+    - matplotlib==3.10.0
+    - pytest==9.2.0
+    - rich==13.9.4
+    - wandb==0.31.3
 
-  # --------- loggers --------- #
-  # - wandb
-  # - neptune-client
-  # - mlflow
-  # - comet-ml
-  # - aim>=3.16.2 # no lower than 3.16.2, see https://github.com/aimhubio/aim/issues/2550
-
-  - rich=13.*
-  - pre-commit=3.*
-  - pytest=7.*
+# This file mirrors the tested Colab versions. For a CUDA wheel outside Colab,
+# configure the PyTorch cu130 index before creating the environment.
